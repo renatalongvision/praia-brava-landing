@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Praia Brava · Investir no Pré-Lançamento | Thiago Gonçalves</title>
+<meta name="description" content="Comprar no pré-lançamento da Praia Brava é entrar no ponto mais baixo da curva de valorização. Simule o fluxo do seu aporte com quem mapeou os 27 lançamentos da região.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0E1B2C; --navy2:#142539; --gold:#C6A15B; --gold-soft:#E4CE9E;
+    --cream:#F5F1E8; --grey:#9AA6B2; --line:rgba(198,161,91,.22); --white:#ffffff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--cream);line-height:1.6;overflow-x:hidden}
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.12;letter-spacing:.3px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  .eyebrow{font-size:12px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);font-weight:600}
+  a{color:inherit;text-decoration:none}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--navy);font-weight:600;
+    padding:15px 30px;border-radius:2px;font-size:15px;letter-spacing:.4px;transition:.25s;border:1px solid var(--gold)}
+  .btn:hover{background:transparent;color:var(--gold)}
+  .btn-ghost{background:transparent;color:var(--gold);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--gold);background:rgba(198,161,91,.08)}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(10px);
+    background:rgba(14,27,44,.78);border-bottom:1px solid var(--line);transition:.3s}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;letter-spacing:1px}
+  .logo span{color:var(--gold)}
+  .nav-links{display:flex;gap:30px;font-size:14px;color:var(--grey)}
+  .nav-links a:hover{color:var(--cream)}
+  nav .btn{padding:11px 22px;font-size:13px}
+  @media(max-width:820px){.nav-links{display:none}}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;
+    background:
+      radial-gradient(1200px 600px at 75% 20%,rgba(198,161,91,.14),transparent 60%),
+      linear-gradient(180deg,#0E1B2C 0%,#0c1726 100%);
+    overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 39.5H40M39.5 0V40' stroke='%23C6A15B' stroke-opacity='0.05'/%3E%3C/svg%3E");opacity:.6}
+  .hero .wrap{position:relative;z-index:2;max-width:980px}
+  .hero h1{font-size:clamp(40px,6.6vw,76px);margin:22px 0 24px;color:var(--white)}
+  .hero h1 em{font-style:italic;color:var(--gold-soft)}
+  .hero p.lead{font-size:clamp(17px,2vw,21px);color:#cdd6df;max-width:660px;font-weight:300}
+  .hero-cta{display:flex;gap:16px;margin-top:38px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:46px;margin-top:64px;flex-wrap:wrap}
+  .hero-stats .s b{font-family:'Cormorant Garamond',serif;font-size:42px;color:var(--gold);display:block;line-height:1}
+  .hero-stats .s span{font-size:13px;color:var(--grey);letter-spacing:.5px}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:var(--grey);
+    font-size:11px;letter-spacing:2px;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .scroll-hint i{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+  /* SECTION base */
+  section{padding:96px 0;position:relative}
+  .sec-head{max-width:720px;margin-bottom:54px}
+  .sec-head h2{font-size:clamp(30px,4.4vw,48px);margin:14px 0 16px;color:var(--white)}
+  .sec-head h2 em{font-style:italic;color:var(--gold-soft)}
+  .sec-head p{color:#bcc6d0;font-weight:300;font-size:17px}
+  .alt{background:linear-gradient(180deg,#0c1726,#10203450)}
+
+  /* CURVE */
+  .curve-card{background:var(--navy2);border:1px solid var(--line);border-radius:6px;padding:40px 36px}
+  .curve-stages{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+  .stage{padding:18px 14px;border-top:1px solid var(--line);position:relative}
+  .stage b{display:block;font-size:15px;color:var(--cream);margin-bottom:4px;font-weight:600}
+  .stage span{font-size:12.5px;color:var(--grey)}
+  .stage:nth-child(4) b{color:var(--gold)}
+  @media(max-width:680px){.curve-stages{grid-template-columns:repeat(2,1fr)}}
+
+  /* VALUE GRID */
+  .grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .vcard{background:var(--navy2);border:1px solid var(--line);border-radius:6px;padding:32px 30px;transition:.3s}
+  .vcard:hover{border-color:var(--gold);transform:translateY(-4px)}
+  .vcard .num{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--gold);font-weight:700}
+  .vcard h3{font-size:24px;margin:8px 0 10px;color:var(--white)}
+  .vcard p{font-size:15px;color:#bcc6d0;font-weight:300}
+  @media(max-width:680px){.grid4{grid-template-columns:1fr}}
+
+  /* ZONES TABLE */
+  .ztable{width:100%;border-collapse:collapse;background:var(--navy2);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .ztable th,.ztable td{padding:16px 20px;text-align:left;font-size:14.5px;border-bottom:1px solid var(--line)}
+  .ztable th{background:rgba(198,161,91,.08);color:var(--gold);font-weight:600;letter-spacing:.5px;font-size:12px;text-transform:uppercase}
+  .ztable td:first-child{color:var(--white);font-weight:500}
+  .ztable tr:last-child td{border-bottom:none}
+  .tag{display:inline-block;background:rgba(198,161,91,.14);color:var(--gold-soft);font-size:11px;
+    padding:3px 10px;border-radius:20px;font-weight:600;letter-spacing:.5px}
+  .ztable .focus td{background:rgba(198,161,91,.06)}
+  @media(max-width:680px){.ztable thead{display:none}.ztable td{display:flex;justify-content:space-between;border:none;padding:10px 18px}
+    .ztable td::before{content:attr(data-l);color:var(--gold);font-size:11px;text-transform:uppercase;font-weight:600}
+    .ztable tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}}
+
+  /* AGRO */
+  .agro{background:
+    linear-gradient(180deg,rgba(14,27,44,.92),rgba(14,27,44,.92)),
+    radial-gradient(900px 400px at 20% 30%,rgba(110,140,80,.18),transparent 60%)}
+  .agro-flex{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+  .agro-points{list-style:none;margin-top:26px}
+  .agro-points li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:flex-start;font-size:15.5px;color:#cdd6df}
+  .agro-points li b{color:var(--white);font-weight:600}
+  .agro-points .dot{color:var(--gold);font-size:20px;line-height:1.2}
+  .agro-quote{background:var(--navy2);border-left:3px solid var(--gold);padding:30px 32px;border-radius:0 6px 6px 0}
+  .agro-quote p{font-family:'Cormorant Garamond',serif;font-size:25px;font-style:italic;color:var(--cream);line-height:1.3}
+  @media(max-width:820px){.agro-flex{grid-template-columns:1fr;gap:34px}}
+
+  /* PLAN compare */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:10px}
+  .comp{padding:34px 30px;border-radius:6px;border:1px solid var(--line)}
+  .comp.bad{background:rgba(120,40,40,.10)}
+  .comp.good{background:rgba(198,161,91,.08);border-color:var(--gold)}
+  .comp .lbl{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--grey)}
+  .comp.good .lbl{color:var(--gold)}
+  .comp h3{font-size:30px;margin:8px 0 12px;color:var(--white)}
+  .comp p{font-size:14.5px;color:#bcc6d0;font-weight:300}
+  @media(max-width:680px){.compare{grid-template-columns:1fr}}
+
+  /* FAQ */
+  .faq-item{border-bottom:1px solid var(--line)}
+  .faq-q{padding:24px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;
+    font-size:18px;color:var(--white);font-weight:500}
+  .faq-q .ic{color:var(--gold);font-size:24px;transition:.3s;flex-shrink:0}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;color:#bcc6d0;font-weight:300;font-size:15.5px}
+  .faq-a p{padding:0 0 24px}
+  .faq-item.open .faq-a{max-height:320px}
+  .faq-item.open .ic{transform:rotate(45deg)}
+
+  /* FINAL CTA */
+  .final{background:
+    radial-gradient(700px 360px at 50% 0%,rgba(198,161,91,.18),transparent 60%),
+    linear-gradient(180deg,#10203400,#0c1726);text-align:center}
+  .final h2{font-size:clamp(32px,5vw,56px);color:var(--white);max-width:760px;margin:18px auto 20px}
+  .final h2 em{font-style:italic;color:var(--gold-soft)}
+  .final p{color:#cdd6df;max-width:560px;margin:0 auto 36px;font-weight:300;font-size:17px}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--line);padding:54px 0 40px;background:#0a1320}
+  .foot-flex{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+  .foot-flex .col h4{font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:6px}
+  .foot-flex .col p,.foot-flex .col a{color:var(--grey);font-size:14px;display:block;margin-bottom:5px}
+  .foot-flex .col a:hover{color:var(--gold)}
+  .disclaimer{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:#67727e;font-weight:300;max-width:880px;line-height:1.7}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">Thiago Gonçalves<span>.</span></div>
+    <div class="nav-links">
+      <a href="#curva">A curva</a>
+      <a href="#vantagens">Pré-lançamento</a>
+      <a href="#zonas">Onde investir</a>
+      <a href="#agro">Para o agro</a>
+    </div>
+    <a href="#contato" class="btn">Simular meu aporte</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Praia Brava · Itajaí SC · Pré-lançamento</div>
+    <h1>Comprar antes é comprar no <em>ponto mais baixo</em> da curva.</h1>
+    <p class="lead">Na Praia Brava, o valor mais baixo de todo o ciclo é sempre o pré-lançamento. A partir daí, só sobe: lançamento, obra, chaves. Quem entra primeiro captura a maior fatia da valorização e escolhe a melhor unidade.</p>
+    <div class="hero-cta">
+      <a href="#contato" class="btn">Receber a projeção do meu aporte</a>
+      <a href="#curva" class="btn-ghost btn">Entender a curva</a>
+    </div>
+    <div class="hero-stats">
+      <div class="s"><b>20–30%</b><span>valorização média ao ano<br>em ciclos recentes*</span></div>
+      <div class="s"><b>27</b><span>lançamentos mapeados<br>na Praia Brava</span></div>
+      <div class="s"><b>3 km</b><span>de praia preservada<br>entre Itajaí e BC</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Role</span><i></i></div>
+</header>
+
+<!-- CURVA -->
+<section id="curva" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">A curva de valorização</div>
+      <h2>O preço nunca é o mesmo em <em>dois momentos</em> da obra.</h2>
+      <p>Todo empreendimento percorre uma curva previsível. Na Praia Brava, ela tem sido mais inclinada que a média do litoral catarinense. Cada etapa concluída é um degrau a mais no valor do m².</p>
+    </div>
+    <div class="curve-card reveal">
+      <svg viewBox="0 0 800 280" width="100%" height="auto" aria-label="Curva de valorização do pré-lançamento à entrega">
+        <defs>
+          <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#C6A15B" stop-opacity=".35"/>
+            <stop offset="100%" stop-color="#C6A15B" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <line x1="40" y1="240" x2="780" y2="240" stroke="#C6A15B" stroke-opacity=".25"/>
+        <path d="M40 230 C 220 215, 320 165, 430 130 S 650 70, 760 40 L760 240 L40 240 Z" fill="url(#fill)"/>
+        <path d="M40 230 C 220 215, 320 165, 430 130 S 650 70, 760 40" fill="none" stroke="#C6A15B" stroke-width="2.5"/>
+        <circle cx="40" cy="230" r="6" fill="#0E1B2C" stroke="#C6A15B" stroke-width="2"/>
+        <circle cx="280" cy="180" r="6" fill="#0E1B2C" stroke="#C6A15B" stroke-width="2"/>
+        <circle cx="520" cy="105" r="6" fill="#0E1B2C" stroke="#C6A15B" stroke-width="2"/>
+        <circle cx="760" cy="40" r="8" fill="#C6A15B"/>
+      </svg>
+      <div class="curve-stages">
+        <div class="stage"><b>Pré-lançamento</b><span>menor preço do ciclo</span></div>
+        <div class="stage"><b>Lançamento</b><span>primeira valorização</span></div>
+        <div class="stage"><b>Construção</b><span>valorização contínua</span></div>
+        <div class="stage"><b>Entrega</b><span>pico de valor</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VANTAGENS -->
+<section id="vantagens">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Por que entrar no pré-lançamento</div>
+      <h2>Quatro vantagens <em>concretas</em> de chegar primeiro.</h2>
+      <p>Comprar no pré-lançamento é entrar antes que o mercado precifique a obra, a localização e a marca. Na prática, isso vira quatro vantagens que nenhuma outra fase oferece.</p>
+    </div>
+    <div class="grid4">
+      <div class="vcard reveal"><div class="num">01</div><h3>O menor m² do ciclo</h3><p>Nenhuma fase oferece o metro quadrado mais barato que o pré-lançamento. Toda a valorização futura parte desse ponto.</p></div>
+      <div class="vcard reveal"><div class="num">02</div><h3>A melhor escolha de unidade</h3><p>Andar, vista, posição solar e plantas diferenciadas. As melhores opções ficam com quem chega primeiro.</p></div>
+      <div class="vcard reveal"><div class="num">03</div><h3>Pagamento mais flexível</h3><p>Entrada menor, parcelas distribuídas ao longo da obra e reforços programados. O capital entra de forma gradual.</p></div>
+      <div class="vcard reveal"><div class="num">04</div><h3>O maior potencial de ganho</h3><p>A maior fatia da valorização do ciclo costuma acontecer entre o pré-lançamento e as chaves, não depois delas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ZONAS -->
+<section id="zonas" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Onde o investidor entra</div>
+      <h2>As zonas com o <em>maior potencial percentual</em>.</h2>
+      <p>O mapa da Brava se divide em cinco zonas de valor do m². Para o investidor focado em retorno, as faixas com ticket de entrada menor tendem a oferecer o maior múltiplo de valorização.</p>
+    </div>
+    <table class="ztable reveal">
+      <thead><tr><th>Zona</th><th>Valor do m²</th><th>Ticket de entrada</th><th>Perfil</th></tr></thead>
+      <tbody>
+        <tr class="focus"><td data-l="Zona">Após Av. Osvaldo Reis</td><td data-l="m²">R$ 14–20 mil</td><td data-l="Ticket">a partir de R$ 400 mil</td><td data-l="Perfil"><span class="tag">Maior % de ganho</span></td></tr>
+        <tr class="focus"><td data-l="Zona">Av. Osvaldo Reis</td><td data-l="m²">R$ 17–26 mil</td><td data-l="Ticket">médio</td><td data-l="Perfil"><span class="tag">Foco investidor</span></td></tr>
+        <tr><td data-l="Zona">Até 500m do mar</td><td data-l="m²">R$ 25–30 mil</td><td data-l="Ticket">a partir de R$ 1,99 mi</td><td data-l="Perfil">Cresce rápido</td></tr>
+        <tr><td data-l="Zona">Quadra Mar</td><td data-l="m²">R$ 35–50 mil</td><td data-l="Ticket">alto</td><td data-l="Perfil">Diversificação</td></tr>
+        <tr><td data-l="Zona">Frente Mar</td><td data-l="m²">R$ 60–100 mil</td><td data-l="Ticket">a partir de R$ 20 mi</td><td data-l="Perfil">Patrimônio e status</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- AGRO -->
+<section id="agro" class="agro">
+  <div class="wrap agro-flex">
+    <div class="reveal">
+      <div class="eyebrow">Do campo ao mar</div>
+      <h2 style="font-size:clamp(30px,4.4vw,46px);color:#fff;margin:14px 0 6px">Diversificar fora da terra,<br>com o pé na areia.</h2>
+      <ul class="agro-points">
+        <li><span class="dot">◆</span><span><b>Timing pós-safra.</b> A janela de compra acompanha a colheita. Estruturamos o aporte para o seu ciclo de caixa, não para o mês comercial.</span></li>
+        <li><span class="dot">◆</span><span><b>À vista ou com entrada forte.</b> Condições desenhadas para quem tem liquidez sazonal e quer aproveitar o melhor desconto do pré-lançamento.</span></li>
+        <li><span class="dot">◆</span><span><b>Patrimônio que sai do campo.</b> Um ativo líquido, valorizável e de status, no endereço mais cobiçado do litoral catarinense.</span></li>
+      </ul>
+    </div>
+    <div class="agro-quote reveal">
+      <p>"O dinheiro do agro já é dono do litoral catarinense. A pergunta é em que ponto da curva ele entra."</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLANEJAMENTO -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Planejamento financeiro</div>
+      <h2>A diferença nunca está no imóvel.<br>Está em <em>como você paga</em> por ele.</h2>
+      <p>Captar ou perder a valorização raramente depende da escolha do empreendimento. Depende de como o fluxo de pagamento é estruturado em torno da sua capacidade real de caixa.</p>
+    </div>
+    <div class="compare">
+      <div class="comp bad reveal">
+        <div class="lbl">Sem planejamento</div>
+        <h3>Capital parado</h3>
+        <p>Entrada alta, parcelas mal distribuídas e pressão de caixa que leva a vender ou renegociar antes da valorização se realizar.</p>
+      </div>
+      <div class="comp good reveal">
+        <div class="lbl">Com planejamento</div>
+        <h3>2× a 3× o capital*</h3>
+        <p>Com fluxo bem estruturado, o investidor tende a multiplicar o capital efetivamente desembolsado antes mesmo da entrega das chaves.</p>
+      </div>
+    </div>
+    <p style="margin-top:22px;font-size:14px;color:#9AA6B2;font-weight:300">É exatamente isso que montamos juntos antes da assinatura: simular o fluxo completo (entrada, mensais e reforços) ao lado da sua capacidade de caixa, para que a obra avance e a valorização aconteça sem nunca virar um aperto.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Antes de decidir</div>
+      <h2>As perguntas que <em>todo investidor</em> faz.</h2>
+    </div>
+    <div class="reveal">
+      <div class="faq-item"><div class="faq-q">Esses 20 a 30% ao ano são reais?<span class="ic">+</span></div><div class="faq-a"><p>São médias de ciclos recentes da Praia Brava, com base em levantamento próprio de mercado da região, com picos acima de 30% em lançamentos bem posicionados. Valorização passada não garante resultado futuro: na simulação eu mostro os números, a fonte e os cenários, para você decidir com base em dado, não em promessa.</p></div></div>
+      <div class="faq-item"><div class="faq-q">E se o mercado entrar em um ciclo de baixa?<span class="ic">+</span></div><div class="faq-a"><p>Risco existe em todo investimento. O que reduz a exposição é o ponto de entrada e o fluxo: comprar no menor preço do ciclo e desembolsar de forma gradual deixa margem de segurança maior do que entrar na obra avançada. Trabalhamos cenários conservador, base e otimista antes de qualquer assinatura.</p></div></div>
+      <div class="faq-item"><div class="faq-q">Consigo revender antes das chaves?<span class="ic">+</span></div><div class="faq-a"><p>Sim. Boa parte da estratégia de quem investe em pré-lançamento é justamente a venda do contrato durante a obra, capturando a valorização sem chegar às chaves. Studios e apartamentos de 2 suítes nas zonas de entrada são os que costumam ter giro mais rápido.</p></div></div>
+      <div class="faq-item"><div class="faq-q">Por que falar com você e não direto com a construtora?<span class="ic">+</span></div><div class="faq-a"><p>Porque a construtora vende um produto. Eu mapeei os 27 lançamentos da Brava nas cinco zonas de valor e estruturo o aporte em torno do seu caixa, não do estoque de um único prédio. A escolha certa é comparativa, e a comparação é o meu trabalho.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="contato" class="final">
+  <div class="wrap reveal">
+    <div class="eyebrow">A próxima safra de valorização já começou</div>
+    <h2>Quanto da valorização da Brava pode ser <em>sua</em>, a partir do seu fluxo de caixa?</h2>
+    <p>Me envie uma mensagem e receba uma simulação do aporte com entrada, parcelas, reforços e projeção por cenário, ancorada na sua capacidade real de caixa.</p>
+    <a href="https://wa.me/5547996013000?text=Quero%20simular%20um%20aporte%20na%20Praia%20Brava" class="btn">Falar no WhatsApp · (47) 9.9601-3000</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-flex">
+      <div class="col">
+        <h4>Thiago Gonçalves</h4>
+        <p>Corretor de Imóveis · Especialista em Alto Padrão</p>
+        <p>Pós em Neurociências &amp; Comportamento</p>
+      </div>
+      <div class="col">
+        <h4>Contato</h4>
+        <a href="https://wa.me/5547996013000">WhatsApp: (47) 9.9601-3000</a>
+        <a href="mailto:timehomeinvest@gmail.com">timehomeinvest@gmail.com</a>
+        <p>Praia Brava, Itajaí – SC</p>
+      </div>
+      <div class="col">
+        <h4>Território &amp; Valorização</h4>
+        <p>Levantamento próprio dos 27 lançamentos</p>
+        <p>Atualizado em junho de 2026</p>
+      </div>
+    </div>
+    <p class="disclaimer">*Os percentuais de valorização (20–30% ao ano) e a estimativa de multiplicação de capital (2× a 3×) referem-se a médias de ciclos recentes da Praia Brava, segundo levantamento próprio de mercado, e incluem picos pontuais em lançamentos bem posicionados. São estimativas de mercado e não constituem promessa, garantia de rentabilidade ou oferta de valor mobiliário. Rentabilidade passada não representa garantia de resultado futuro. Valores, condições e disponibilidade de unidades estão sujeitos a alteração pelas incorporadoras.</p>
+  </div>
+</footer>
+
+<script>
+  // reveal on scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  // faq
+  document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click',()=>q.parentElement.classList.toggle('open')));
+  // nav shadow
+  addEventListener('scroll',()=>{document.querySelector('nav').style.boxShadow=scrollY>20?'0 8px 30px rgba(0,0,0,.35)':'none'});
+</script>
+</body>
+</html>
